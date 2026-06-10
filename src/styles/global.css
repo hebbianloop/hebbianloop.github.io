@@ -23,19 +23,23 @@
   --bezel-rim:    rgba(255,255,255,0.85);   /* outer rim           */
   --cast:         rgba(45,70,110,0.16);     /* drop shadow         */
 
-  /* --- the prism — full spectral dispersion --- */
-  --sp-1: #7be3ff;  /* ice cyan   */
-  --sp-2: #7d8bff;  /* periwinkle */
-  --sp-3: #c08bff;  /* violet     */
-  --sp-4: #ff8bd0;  /* rose       */
-  --sp-5: #ffd98b;  /* warm gold  */
-  --sp-6: #8bffce;  /* mint       */
+  /* --- iridescence, dialed WAY down — a whisper of color at the edges only.
+         jellyfish / marble / water-drop, not a spectrum. --- */
+  --sp-1: #d4ecef;  /* pale aqua   */
+  --sp-2: #d5d9ef;  /* pale steel  */
+  --sp-3: #ddd6ee;  /* pale lilac  */
+  --sp-4: #ecdbe5;  /* pale rose   */
+  --sp-5: #e9e6d8;  /* pale sand   */
+  --sp-6: #d8ece4;  /* pale mint   */
   --prism: linear-gradient(100deg,
-    #7be3ff 0%, #7d8bff 20%, #c08bff 40%, #ff8bd0 60%, #ffd98b 80%, #8bffce 100%);
+    #d4ecef 0%, #d5d9ef 22%, #ddd6ee 42%, #ecdbe5 62%, #e9e6d8 82%, #d8ece4 100%);
   --prism-soft: linear-gradient(100deg,
-    rgba(123,227,255,.6), rgba(125,139,255,.6), rgba(192,139,255,.6), rgba(255,139,208,.6), rgba(255,217,139,.6), rgba(139,255,206,.6));
-  /* crystal-core glow (FFX sphere) */
-  --core: radial-gradient(circle at 36% 30%, #ffffff 0%, #d6f3ff 18%, #8fd2ff 42%, #6f8bff 70%, #5d6fd0 100%);
+    rgba(212,236,239,.7), rgba(213,217,239,.7), rgba(221,214,238,.7), rgba(236,219,229,.7), rgba(233,230,216,.7), rgba(216,236,228,.7));
+  /* cool steel/glass sheen for type (chrome, not rainbow) */
+  --sheen: linear-gradient(100deg, #2c3850 0%, #6b7c98 38%, #aab6c8 50%, #6b7c98 62%, #2c3850 100%);
+  /* clear marble / water-drop — mostly clear glass, bright specular, cool edge */
+  --core: radial-gradient(circle at 38% 27%,
+    #ffffff 0%, #ffffff 7%, rgba(255,255,255,.85) 14%, #e9f3f8 30%, #cfe0ec 54%, #b6c8d8 78%, #aab9cb 100%);
 
   --sans: 'Sora', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -61,39 +65,38 @@ body {
   position: relative;
 }
 
-/* luminous sky + soft prismatic scattering blooms */
+/* luminous sky + barely-there cool scattering (water/glass, not rainbow) */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -3; pointer-events: none;
   background:
     radial-gradient(120% 90% at 50% -10%, #ffffff, transparent 55%),
-    radial-gradient(60% 50% at 12% 8%, rgba(123,227,255,.40), transparent 60%),
-    radial-gradient(55% 55% at 88% 14%, rgba(255,139,208,.30), transparent 62%),
-    radial-gradient(70% 60% at 78% 96%, rgba(125,139,255,.30), transparent 60%),
-    radial-gradient(60% 50% at 18% 92%, rgba(255,217,139,.28), transparent 62%),
-    linear-gradient(180deg, #eef3fc, #e6ecf7);
+    radial-gradient(60% 50% at 12% 8%, rgba(196,224,232,.34), transparent 62%),
+    radial-gradient(55% 55% at 88% 14%, rgba(214,210,232,.22), transparent 64%),
+    radial-gradient(70% 60% at 78% 96%, rgba(200,214,226,.26), transparent 62%),
+    radial-gradient(60% 50% at 18% 92%, rgba(224,222,210,.18), transparent 64%),
+    linear-gradient(180deg, #f0f4f8, #e8edf2);
 }
 
 a { color: var(--ink); text-decoration: none; transition: color .25s, opacity .25s; }
 a:hover { color: #000; }
 ::selection { background: rgba(125,139,255,.30); color: var(--ink); }
 
-/* --- prismatic text: spectral gradient clipped to glyphs, drifting --- */
+/* --- glassy chrome sheen text: cool steel gradient, slow drift --- */
 .shimmer-text {
-  background: var(--prism);
-  background-size: 220% 100%;
+  background: var(--sheen);
+  background-size: 240% 100%;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
-  filter: saturate(1.15);
-  animation: drift 16s ease-in-out infinite;
+  animation: drift 18s ease-in-out infinite;
 }
 @keyframes drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-/* --- spectral light bar (divider / membrane) --- */
+/* --- glass highlight bar (divider / membrane) — a refracted seam, not a rainbow --- */
 .membrane {
-  height: 2px; border: 0; width: 100%; border-radius: 2px;
-  background: var(--prism); background-size: 220% 100%;
-  opacity: .85; animation: drift 16s ease-in-out infinite;
-  box-shadow: 0 0 16px rgba(125,139,255,.45), 0 0 4px rgba(255,139,208,.4);
+  height: 1px; border: 0; width: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95) 18%, rgba(180,200,220,.8) 50%, rgba(255,255,255,.95) 82%, transparent);
+  opacity: .9;
+  box-shadow: 0 1px 0 rgba(255,255,255,.7), 0 0 14px rgba(160,185,210,.3);
 }
 
 /* ---- layout ---- */
@@ -142,9 +145,9 @@ a:hover { color: #000; }
   width: 16px; height: 16px; border-radius: 50%;
   background: var(--core);
   box-shadow:
-    inset -2px -3px 5px rgba(70,90,150,.45),
-    inset 2px 2px 4px rgba(255,255,255,.9),
-    0 0 14px rgba(123,180,255,.8);
+    inset -2px -3px 5px rgba(120,140,175,.4),
+    inset 2px 2px 4px rgba(255,255,255,.92),
+    0 0 12px rgba(170,195,218,.7);
   position: relative;
 }
 .topbar .mark .orb::after { /* diffraction ring */
@@ -197,13 +200,13 @@ a:hover { color: #000; }
   font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--ink-dim);
 }
 .loop b { color: var(--ink); font-weight: 500; }
-.loop .arr { color: var(--sp-3); }
-.loop .ret { color: var(--sp-2); }
+.loop .arr { color: #8f93b8; }
+.loop .ret { color: #7f95b0; }
 
 /* ---- section scaffolding ---- */
 section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 48px; }
-.sec-head .idx { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--sp-3); }
+.sec-head .idx { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: #9094bb; }
 .sec-head h2 {
   font-family: var(--sans); font-weight: 200; font-size: clamp(28px, 5vw, 46px);
   letter-spacing: -.01em; color: var(--ink);
@@ -224,9 +227,9 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 }
 .filter button:hover { color: var(--ink); transform: translateY(-1px); }
 .filter button[aria-pressed="true"] {
-  color: #1b2433; border-color: transparent;
-  background: var(--prism); background-size: 200% 100%; animation: drift 12s ease-in-out infinite;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 6px 18px -6px rgba(125,139,255,.6);
+  color: #1b2433; border-color: rgba(255,255,255,.9);
+  background: linear-gradient(155deg, rgba(255,255,255,.85), rgba(225,235,242,.6));
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -6px 14px -8px var(--bezel-lo), 0 8px 20px -8px var(--cast);
 }
 
 .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
@@ -243,9 +246,9 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
     0 4px 14px -4px var(--cast);
 }
 .post .kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; }
-.post .kicker.creative { color: #d65aa6; }
-.post .kicker.business { color: #149e8e; }
-.post .kicker.science  { color: #4a6cf0; }
+.post .kicker.creative { color: #a87a98; }
+.post .kicker.business { color: #5a8f88; }
+.post .kicker.science  { color: #6c7caa; }
 .post h3 { font-family: var(--sans); font-weight: 400; font-size: 22px; line-height: 1.25; margin: 14px 0 10px; color: var(--ink); }
 .post p { color: var(--ink-dim); font-size: 14px; line-height: 1.6; }
 .post .foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center;
@@ -265,11 +268,15 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
   width: 64%; aspect-ratio: 1; border-radius: 50%;
   background: var(--core);
   box-shadow:
-    inset -8px -12px 22px rgba(60,80,140,.45),
-    inset 8px 10px 20px rgba(255,255,255,.9),
-    0 0 40px rgba(123,180,255,.55);
-  filter: saturate(1.1);
+    inset -7px -11px 22px rgba(120,145,180,.3),
+    inset 9px 11px 20px rgba(255,255,255,.92),
+    inset 0 0 40px rgba(255,255,255,.3),
+    0 0 38px rgba(170,195,218,.4);
   animation: float 9s ease-in-out infinite;
+}
+.tile .ph::before { /* catchlight */
+  content: ''; position: absolute; top: 16%; left: 24%; width: 20%; height: 15%;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95), transparent 70%); filter: blur(1.5px);
 }
 .tile .ph::after { /* diffraction halo */
   content: ''; position: absolute; inset: -10%; border-radius: 50%;
