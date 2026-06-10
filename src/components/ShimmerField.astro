@@ -1,0 +1,77 @@
+---
+// A slow, living strand-network: drifting nodes connected by shimmer-tinted
+// strands (DS chiral mesh) over the void. Pure canvas, dependency-free,
+// honors prefers-reduced-motion, pauses when offscreen.
+---
+<canvas id="shimmer-field" aria-hidden="true"></canvas>
+
+<style>
+  #shimmer-field {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    width: 100%; height: 100%; display: block;
+  }
+</style>
+
+<script>
+  const cv = document.getElementById('shimmer-field');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cv && cv.getContext) {
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let nodes = [];
+    const COLORS = ['79,224,196', '111,124,240', '167,108,240', '240,108,174', '240,198,108'];
+
+    function resize() {
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      cv.style.width = w + 'px'; cv.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.max(26, Math.min(64, Math.floor((w * h) / 28000)));
+      nodes = new Array(count).fill(0).map((_, i) => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
+        c: COLORS[i % COLORS.length],
+      }));
+    }
+
+    const LINK = 168; // px distance to draw a strand
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (const n of nodes) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < -20) n.x = w + 20; if (n.x > w + 20) n.x = -20;
+        if (n.y < -20) n.y = h + 20; if (n.y > h + 20) n.y = -20;
+      }
+      // strands
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < LINK) {
+            const o = (1 - d / LINK) * 0.5;
+            ctx.strokeStyle = `rgba(${a.c}, ${o})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      // nodes
+      for (const n of nodes) {
+        ctx.fillStyle = `rgba(${n.c}, 0.85)`;
+        ctx.beginPath(); ctx.arc(n.x, n.y, 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    let raf = null, running = false;
+    function loop() { frame(); raf = requestAnimationFrame(loop); }
+    function start() { if (!running && !reduce) { running = true; loop(); } }
+    function stop() { if (raf) cancelAnimationFrame(raf); running = false; }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    if (reduce) { frame(); } else { start(); }
+  }
+</script>

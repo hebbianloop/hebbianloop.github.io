@@ -1,0 +1,28 @@
+---
+// Faint topographic contour lines — a map of a mind. Concentric organic
+// rings, very low opacity, fixed behind content (above the strand field).
+---
+<div class="topo" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M500 250 C700 250 820 420 800 560 C780 720 620 800 480 780 C320 760 220 600 250 460 C280 330 360 250 500 250 Z"/>
+      <path d="M500 200 C760 200 900 410 870 600 C840 800 620 880 450 850 C270 820 150 620 195 430 C235 290 350 200 500 200 Z" opacity=".85"/>
+      <path d="M500 150 C820 150 980 400 940 640 C905 860 620 960 430 925 C220 885 80 640 140 400 C190 250 340 150 500 150 Z" opacity=".7"/>
+      <path d="M500 330 C650 330 740 450 725 560 C708 680 600 735 490 718 C370 700 305 590 328 480 C350 385 410 330 500 330 Z" opacity=".9"/>
+      <path d="M500 400 C600 400 665 480 655 560 C644 645 570 685 495 672 C410 658 365 585 382 510 C398 442 442 400 500 400 Z"/>
+      <path d="M500 460 C560 460 600 510 594 558 C587 610 545 635 498 627 C448 618 422 575 432 530 C441 488 466 460 500 460 Z" opacity=".8"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .topo {
+    position: fixed; inset: -6% -4% auto auto; z-index: -1; pointer-events: none;
+    width: 78vmax; height: 78vmax; color: var(--ink-faint);
+    opacity: .22; transform: translate(14%, -10%);
+    mask-image: radial-gradient(60% 60% at 60% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(60% 60% at 60% 40%, #000 30%, transparent 75%);
+  }
+  .topo svg { width: 100%; height: 100%; display: block; }
+  @media (max-width: 680px) { .topo { opacity: .14; } }
+</style>

@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts } from '../data/posts.js';
+const recent = posts.slice(0, 3);
+const galleryTiles = ['neuro / striatum', 'shimmer / membrane', 'barbados / light', 'gridworld / 3×3', 'strands', 'contour study'];
+---
+<Base title="Shady El Damaty — a mind modeling itself" description="Neuroscientist building the identity layer underneath agentic AI. Co-founder & CEO, human.tech.">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">neuroscientist · identity infrastructure · agentic systems</div>
+      <h1>Shady<br>El Damaty</h1>
+      <div class="tagline"><span class="shimmer-text">a mind modeling itself</span></div>
+
+      <div class="loop">
+        <b>neuron</b> <span class="arr">→</span>
+        <b>brain</b> <span class="arr">→</span>
+        <b>identity</b> <span class="arr">→</span>
+        <b>agent</b>
+        <span class="ret">↳ the same loop, all the way up</span>
+      </div>
+
+      <p class="epigraph">
+        “Recoverability is not representation. What can be read off a mind says little;
+        what matters is what changes when you reach in and edit it.”
+        <span class="who">from the work — recoverability is not representation</span>
+      </p>
+    </div>
+    <div class="scroll"><span>scroll</span><span class="line"></span></div>
+  </section>
+
+  <hr class="membrane" />
+
+  <!-- ===================== WORK ===================== -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">01</span><h2>work</h2><span class="meta">what i ship</span></div>
+      <div class="posts reveal">
+        <a class="post" href="https://human.tech" target="_blank" rel="noopener">
+          <span class="kicker business">shipping · co-founder & ceo</span>
+          <h3>human.tech / Holonym</h3>
+          <p>The identity layer underneath agentic AI — Wallet-as-a-Passport, Human Passport, Human Network, Trident ID. Zero-knowledge rails for human-grade trust.</p>
+          <div class="foot"><span>identity infrastructure</span><span class="go">human.tech →</span></div>
+        </a>
+        <a class="post" href="https://github.com/hebbianloop/shimmer" target="_blank" rel="noopener">
+          <span class="kicker creative">running · founder</span>
+          <h3>Shimmer</h3>
+          <p>A personal agent that models me by reading my own knowledge base — the recurrent loop turned inward. The name, and the membrane this whole site lives inside.</p>
+          <div class="foot"><span>personal agent stack</span><span class="go">github →</span></div>
+        </a>
+        <a class="post" href="https://github.com/hebbianloop/caisc2026-glimmer-paper" target="_blank" rel="noopener">
+          <span class="kicker science">research · author</span>
+          <h3>Glimmer</h3>
+          <p>Reproducibility as knowledge-graph navigation — a research-object knowledge base for AI-native neuroimaging. CAISc 2026 (submitted).</p>
+          <div class="foot"><span>open science</span><span class="go">paper →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WRITING (preview) ===================== -->
+  <section class="block" id="writing-preview">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">02</span><h2>writing</h2><span class="meta">creative · business · science</span></div>
+      <p class="lede reveal">My writing bridges three currents — the creative, the commercial, and the scientific. They are the same search under different lights.</p>
+      <div class="posts reveal" style="margin-top:38px">
+        {recent.map((p) => (
+          <a class="post" href={`/blog#${p.section}`}>
+            <span class={`kicker ${p.section}`}>{p.section} · {p.status}</span>
+            <h3>{p.title}</h3>
+            <p>{p.blurb}</p>
+            <div class="foot"><span>{p.date}</span><span class="go">read →</span></div>
+          </a>
+        ))}
+      </div>
+      <p class="reveal" style="margin-top:30px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)">
+        <a href="/blog" style="color:var(--ink)">enter the writing →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY ===================== -->
+  <section class="block" id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">03</span><h2>gallery</h2><span class="meta">work & art — exhibit</span></div>
+      <p class="lede reveal">A room for the made things — figures from the science, images from the field, and art for its own sake.</p>
+      <div class="gallery reveal" style="margin-top:38px">
+        {galleryTiles.map((t) => (
+          <div class="tile"><span class="ph"></span><span>{t}</span></div>
+        ))}
+      </div>
+      <p class="reveal" style="margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)">
+        placeholder tiles — drop in real work in the build-out
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">04</span><h2>about</h2><span class="meta">the through-line</span></div>
+      <div class="reveal" style="max-width:720px">
+        <p style="font-size:18px;color:var(--ink-dim);margin-bottom:18px">
+          A mind, it turns out, is the only instrument that studies itself. I’m a neuroscientist by
+          training (Georgetown, 2020) who builds mechanistic models of human behavior — read from the
+          neural dynamics underneath a decision.
+        </p>
+        <p style="font-size:18px;color:var(--ink-dim);margin-bottom:18px">
+          The same operator runs at every scale: model the <b style="color:var(--ink);font-weight:400">brain</b>,
+          build identity rails for the <b style="color:var(--ink);font-weight:400">humans</b> those brains belong to,
+          then build an <b style="color:var(--ink);font-weight:400">agent</b> that models the person who built it.
+          One recurrent function, calling itself at a higher abstraction each time.
+        </p>
+        <p class="epigraph" style="margin-top:8px"><span style="font-family:var(--serif);font-style:italic;color:var(--ink-dim)">“Neurons that fire together, wire together.”</span><span class="who" style="display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)">D. O. Hebb · and the name on the door</span></p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="membrane" />
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">05</span><h2>contact</h2><span class="meta">open channels</span></div>
+      <div class="reveal" style="display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:13px;letter-spacing:.04em">
+        <a href="mailto:shady@holonym.id" style="border:1px solid var(--ink-faint);border-radius:999px;padding:10px 20px">shady@holonym.id</a>
+        <a href="https://twitter.com/hebbianloop" target="_blank" rel="noopener" style="border:1px solid var(--ink-faint);border-radius:999px;padding:10px 20px">twitter / @hebbianloop ↗</a>
+        <a href="https://www.linkedin.com/in/seldamat/" target="_blank" rel="noopener" style="border:1px solid var(--ink-faint);border-radius:999px;padding:10px 20px">linkedin ↗</a>
+        <a href="https://github.com/hebbianloop" target="_blank" rel="noopener" style="border:1px solid var(--ink-faint);border-radius:999px;padding:10px 20px">github ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <hr class="membrane" style="margin-bottom:40px" />
+    <div class="row">
+      <span>Shady El Damaty · Ph.D.</span>
+      <span>neuron → brain → identity → agent</span>
+      <span>© 2026 · built inside the shimmer</span>
+    </div>
+  </footer>
+
+</Base>
