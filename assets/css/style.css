@@ -14,6 +14,7 @@
   --warn:      #e87a39;   /* warning-orange (ZOE)         */
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --deco: 'Poiret One', var(--mono);
+  --serif: 'Cormorant Garamond', Georgia, serif;
   --maxw: 880px;
 }
 
@@ -106,6 +107,35 @@ h1.name {
 .loop .ret {
   color: var(--cyan); border: 1px solid var(--ink-faint);
   border-radius: 2px; padding: 1px 8px; font-size: 11px; letter-spacing: .1em;
+}
+
+/* ---- epigraphs (the literary register) ---------------------------------- */
+.epigraph {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 19px; line-height: 1.5; color: var(--ink-dim);
+  max-width: 560px; margin: -14px 0 34px;
+}
+.epigraph .who {
+  display: block; margin-top: 8px;
+  font-family: var(--mono); font-style: normal; font-size: 10.5px;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint);
+}
+.epigraph .who::before { content: '— '; color: var(--amber); }
+.hero .epigraph { font-size: 21px; margin: 34px 0 0; }
+
+/* ---- the nine-square world (gridworld glyph; agent walks across page) --- */
+.grid9 {
+  display: grid; grid-template-columns: repeat(3, 7px); gap: 2px;
+  align-self: center; flex-shrink: 0;
+}
+.grid9 i { width: 7px; height: 7px; border: 1px solid var(--ink-faint); }
+.grid9 i.on { background: var(--amber); border-color: var(--amber); }
+
+/* ---- drop cap for the about lede ---------------------------------------- */
+.dropcap::first-letter {
+  font-family: var(--deco); float: left;
+  font-size: 58px; line-height: .85;
+  padding: 4px 10px 0 0; color: var(--amber);
 }
 
 /* ---- deco divider ------------------------------------------------------ */

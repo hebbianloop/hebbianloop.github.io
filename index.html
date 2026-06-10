@@ -19,7 +19,7 @@
 <script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Poiret+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -33,6 +33,7 @@
   <nav>
     <a href="#work">work</a>
     <a href="#research">research</a>
+    <a href="#writing">writing</a>
     <a href="#about">about</a>
     <a href="#contact">contact</a>
   </nav>
@@ -53,6 +54,12 @@
       <b>agent</b>
       <span class="ret">&#8627; the same loop, all the way up</span>
     </div>
+
+    <p class="epigraph">
+      &ldquo;Recoverability is not representation. What can be read off a mind
+      says little; what matters is what changes when you reach in and edit it.&rdquo;
+      <span class="who">from the work — recoverability is not representation</span>
+    </p>
   </header>
 
   <!-- ============================ TERMINAL ============================ -->
@@ -160,10 +167,58 @@
     </div>
   </section>
 
+  <!-- ============================ WRITING ============================ -->
+  <section class="block" id="writing">
+    <div class="sec-head">
+      <span class="idx">03</span>
+      <h2>writing</h2>
+      <span class="meta">essays · the interpretability tax</span>
+    </div>
+
+    <p class="epigraph reveal">
+      A reading test where we wrote the book — interpretability has no answer key,
+      so we built worlds small enough to hold one, and asked what a machine can be
+      said to <em>mean</em>.
+    </p>
+
+    <div class="reveal">
+      <div class="rows">
+        <div class="row">
+          <span class="yr">essay 1</span>
+          <span class="ti">Why probing lies (and what to trust instead)
+            <span>The tools said the model knew where it was. They were lying — and watching <em>how</em> they lied is the lesson.</span></span>
+          <span class="at">drafted</span>
+        </div>
+        <div class="row">
+          <span class="yr">essay 2</span>
+          <span class="ti">The reading test where we wrote the book
+            <span>Artificial languages as the answer key interpretability never had.</span></span>
+          <span class="at">in progress</span>
+        </div>
+        <div class="row">
+          <span class="yr">essay 3</span>
+          <span class="ti">Bits, not vibes
+            <span>Channel capacity — brains and AIs on one ruler, measured in bits per token.</span></span>
+          <span class="at">planned</span>
+        </div>
+        <div class="row">
+          <span class="yr">essay 5</span>
+          <span class="ti">The hyperspace of languages
+            <span>Optimal codes, least-effort, impenetrability — Liu Cixin's Yun Tianming and the interpretability tax. The intellectual spine.</span></span>
+          <span class="at">planned</span>
+        </div>
+      </div>
+      <p style="margin-top:18px;color:var(--ink-dim);font-size:13px">
+        A companion series to the technical work, told plainly &#8212; one idea per essay,
+        lead with the analogy, end with the stakes. <span style="color:var(--ink-faint)">Venue to be announced.</span>
+      </p>
+    </div>
+  </section>
+
   <!-- ============================ ABOUT ============================ -->
   <section class="block" id="about">
     <div class="sec-head">
-      <span class="idx">03</span>
+      <span class="idx">04</span>
       <h2>about</h2>
       <span class="meta">the through-line</span>
     </div>
@@ -171,9 +226,13 @@
     <div class="about reveal">
       <img class="portrait" src="images/me.png" alt="Shady El Damaty" />
       <div>
-        <p><b>Shady El Damaty, Ph.D.</b> is a neuroscientist by training (Georgetown, 2020) who builds mechanistic, biophysical models of human behavior — derived from the neural dynamics underlying decision-making.</p>
-        <p>The same operator runs at every scale he's worked at: model the <b>brain</b>, then build identity rails for <b>humans</b>, then build an <b>agent</b> that models the person who built it. Neuroscience &#8594; decentralized science &#8594; identity infrastructure &#8594; personal AI. One recurrent function, calling itself at higher abstraction.</p>
-        <p>The thread underneath all of it: <b>mechanistic models of human behavior, applied to tools that shift the balance of power back to the individual.</b> Today that's <a href="https://human.tech" target="_blank" rel="noopener">human.tech</a> — the identity layer for the agentic era. Based in Paris; building in Bridgetown.</p>
+        <p class="dropcap">A mind, it turns out, is the only instrument that studies itself. <b>Shady El Damaty, Ph.D.</b> is a neuroscientist by training (Georgetown, 2020) who builds mechanistic, biophysical models of human behavior &#8212; read from the neural dynamics underneath a decision.</p>
+        <p>The same operator runs at every scale he has worked at: model the <b>brain</b>, then build identity rails for the <b>humans</b> those brains belong to, then build an <b>agent</b> that models the person who built it. Neuroscience &#8594; decentralized science &#8594; identity infrastructure &#8594; personal AI &#8212; one recurrent function, calling itself at a higher abstraction each time.</p>
+        <p>Underneath all of it, one sentence: <b>mechanistic models of human behavior, applied to tools that shift the balance of power back to the individual.</b> Today that is <a href="https://human.tech" target="_blank" rel="noopener">human.tech</a> &#8212; the identity layer for the agentic era. He reads widely, writes the science as essays, and is most at home where physics, language, and longing overlap. Based in Paris; building in Bridgetown.</p>
+        <p class="epigraph" style="margin:18px 0 0">
+          &ldquo;Neurons that fire together, wire together.&rdquo;
+          <span class="who">D. O. Hebb &#183; and the name on the door</span>
+        </p>
       </div>
     </div>
   </section>
@@ -181,7 +240,7 @@
   <!-- ============================ CONTACT ============================ -->
   <section class="block" id="contact">
     <div class="sec-head">
-      <span class="idx">04</span>
+      <span class="idx">05</span>
       <h2>contact</h2>
       <span class="meta">open channels</span>
     </div>

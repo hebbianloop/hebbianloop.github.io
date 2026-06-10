@@ -86,6 +86,21 @@
       }
     },
 
+    read: {
+      desc: 'essays — the writing',
+      run: function () {
+        printOut(
+          '<span class="k">essays</span> &#183; a plain-language series companion to the work\n\n' +
+          '  [1] Why probing lies (and what to trust instead)        <span class="ok">drafted</span>\n' +
+          '  [2] The reading test where we wrote the book            in progress\n' +
+          '  [3] Bits, not vibes &#8212; brains &amp; AIs on one ruler        planned\n' +
+          '  [5] The hyperspace of languages &#8212; the interpretability tax  planned\n\n' +
+          '<span class="warn">&#8226;</span> one idea per essay. lead with the analogy, end with the stakes.\n' +
+          'see the series &#8595;  <a href="#writing">/writing</a>'
+        );
+      }
+    },
+
     research: {
       desc: 'selected publications + CV',
       run: function () {
@@ -169,11 +184,25 @@
     echo: {
       hidden: true, desc: '',
       run: function (args) { printOut(escapeHtml(args.join(' ')) || ''); }
+    },
+    fortune: {
+      hidden: true, desc: '',
+      run: function () {
+        var lines = [
+          '&ldquo;Recoverability is not representation.&rdquo;',
+          '&ldquo;A reading test where we wrote the book.&rdquo;',
+          '&ldquo;The map is not the territory &#8212; but you can still patch the map and watch the territory move.&rdquo;',
+          '&ldquo;Neurons that fire together, wire together.&rdquo;',
+          '&ldquo;Build worlds small enough to hold the answer key.&rdquo;'
+        ];
+        // index varies by how many commands have been run this session
+        printOut('<span class="ok">&#10070;</span> ' + lines[history.length % lines.length]);
+      }
     }
   };
 
   // command aliases
-  var ALIAS = { who: 'whoami', projects: 'work', cv: 'research', pubs: 'research', '?': 'help', man: 'help', '': null };
+  var ALIAS = { who: 'whoami', projects: 'work', cv: 'research', pubs: 'research', essays: 'read', writing: 'read', '?': 'help', man: 'help', '': null };
 
   // ---- execute ----------------------------------------------------------
   function exec(raw) {
