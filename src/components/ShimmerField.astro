@@ -1,77 +1,56 @@
 ---
-// A slow, living strand-network: drifting nodes connected by shimmer-tinted
-// strands (DS chiral mesh) over the void. Pure canvas, dependency-free,
-// honors prefers-reduced-motion, pauses when offscreen.
+// Bright crystal field: an animated caustic light layer (SVG turbulence) plus
+// a few large drifting refractive crystal spheres with prismatic halos.
+// CSS/SVG only — crisp on the luminous canvas, honors prefers-reduced-motion.
 ---
-<canvas id="shimmer-field" aria-hidden="true"></canvas>
+<div class="crystal-field" aria-hidden="true">
+  <!-- caustic light scatter -->
+  <svg class="caustics" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+    <filter id="caustic">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="40s" repeatCount="indefinite"
+          values="0.012 0.02; 0.02 0.012; 0.012 0.02" />
+      </feTurbulence>
+      <feColorMatrix in="n" type="matrix"
+        values="0 0 0 0 0.55  0 0 0 0 0.78  0 0 0 0 1  0 0 0 0.7 0" result="c"/>
+      <feComponentTransfer in="c" result="cc"><feFuncA type="gamma" amplitude="1" exponent="3" offset="0"/></feComponentTransfer>
+      <feGaussianBlur in="cc" stdDeviation="1.2"/>
+    </filter>
+    <rect width="400" height="400" filter="url(#caustic)" />
+  </svg>
+
+  <!-- drifting crystal spheres -->
+  <span class="orb o1"></span>
+  <span class="orb o2"></span>
+  <span class="orb o3"></span>
+</div>
 
 <style>
-  #shimmer-field {
-    position: fixed; inset: 0; z-index: -2; pointer-events: none;
-    width: 100%; height: 100%; display: block;
+  .crystal-field { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+  .caustics { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; mix-blend-mode: screen; }
+
+  .crystal-field .orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #ffffff 0%, #ddf4ff 16%, #9bd4ff 40%, #8a9cff 68%, #7b7fe0 100%);
+    box-shadow: inset -14px -20px 40px rgba(70,90,150,.35), inset 14px 16px 34px rgba(255,255,255,.85), 0 0 80px rgba(140,180,255,.5);
+    filter: saturate(1.05);
+  }
+  .crystal-field .orb::after {
+    content: ''; position: absolute; inset: -8%; border-radius: 50%;
+    background: conic-gradient(from 0deg, #7be3ff, #c08bff, #ff8bd0, #ffd98b, #8bffce, #7be3ff);
+    filter: blur(26px); opacity: .35; z-index: -1; animation: spin 34s linear infinite;
+  }
+  .o1 { width: 38vmax; height: 38vmax; top: -10vmax; right: -8vmax; animation: drift1 30s ease-in-out infinite; }
+  .o2 { width: 22vmax; height: 22vmax; bottom: -6vmax; left: -6vmax; animation: drift2 38s ease-in-out infinite; opacity: .9; }
+  .o3 { width: 13vmax; height: 13vmax; top: 52%; left: 60%; animation: drift3 26s ease-in-out infinite; opacity: .8; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-3vmax, 3vmax); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4vmax, -2vmax); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-3vmax, -4vmax); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caustics animate { display: none; }
+    .crystal-field .orb, .crystal-field .orb::after { animation: none; }
   }
 </style>
-
-<script>
-  const cv = document.getElementById('shimmer-field');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (cv && cv.getContext) {
-    const ctx = cv.getContext('2d');
-    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let nodes = [];
-    const COLORS = ['79,224,196', '111,124,240', '167,108,240', '240,108,174', '240,198,108'];
-
-    function resize() {
-      w = window.innerWidth; h = window.innerHeight;
-      cv.width = w * dpr; cv.height = h * dpr;
-      cv.style.width = w + 'px'; cv.style.height = h + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(26, Math.min(64, Math.floor((w * h) / 28000)));
-      nodes = new Array(count).fill(0).map((_, i) => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
-        c: COLORS[i % COLORS.length],
-      }));
-    }
-
-    const LINK = 168; // px distance to draw a strand
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < -20) n.x = w + 20; if (n.x > w + 20) n.x = -20;
-        if (n.y < -20) n.y = h + 20; if (n.y > h + 20) n.y = -20;
-      }
-      // strands
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d = Math.hypot(dx, dy);
-          if (d < LINK) {
-            const o = (1 - d / LINK) * 0.5;
-            ctx.strokeStyle = `rgba(${a.c}, ${o})`;
-            ctx.lineWidth = 0.6;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-      }
-      // nodes
-      for (const n of nodes) {
-        ctx.fillStyle = `rgba(${n.c}, 0.85)`;
-        ctx.beginPath(); ctx.arc(n.x, n.y, 1.3, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-
-    let raf = null, running = false;
-    function loop() { frame(); raf = requestAnimationFrame(loop); }
-    function start() { if (!running && !reduce) { running = true; loop(); } }
-    function stop() { if (raf) cancelAnimationFrame(raf); running = false; }
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-
-    if (reduce) { frame(); } else { start(); }
-  }
-</script>
