@@ -1,0 +1,225 @@
+/* =========================================================================
+   SHIMMER — design system
+   Death Stranding austerity × Annihilation iridescence.
+   deep void canvas · topographic contours · connective strands ·
+   one living oil-slick accent that refracts at the edges.
+   ========================================================================= */
+
+:root {
+  /* --- void canvas (Death Stranding) --- */
+  --void:      #06080c;   /* deepest background        */
+  --void-2:    #0a0d14;   /* raised surface            */
+  --mist:      #11151f;   /* frosted panel base        */
+  --ink:       #e7ebf0;   /* near-white text           */
+  --ink-dim:   #8d94a3;   /* muted                     */
+  --ink-faint: #3a4150;   /* hairlines / contours      */
+
+  /* --- the Shimmer (Annihilation) — oil-on-water spectrum --- */
+  --sh-teal:   #4fe0c4;
+  --sh-cyan:   #5fb8f6;
+  --sh-blue:   #6f7cf0;
+  --sh-violet: #a76cf0;
+  --sh-rose:   #f06cae;
+  --sh-gold:   #f0c66c;
+  /* canonical shimmer gradient */
+  --shimmer: linear-gradient(100deg,
+    #4fe0c4 0%, #5fb8f6 22%, #6f7cf0 42%, #a76cf0 60%, #f06cae 80%, #f0c66c 100%);
+  --shimmer-soft: linear-gradient(100deg,
+    rgba(79,224,196,.5), rgba(111,124,240,.5), rgba(167,108,240,.5), rgba(240,108,174,.5), rgba(240,198,108,.5));
+
+  --sans: 'Sora', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --maxw: 1120px;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* faint vignette + cold bloom from above (DS sky) */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(111,124,240,0.10), transparent 55%),
+    radial-gradient(80% 60% at 80% 110%, rgba(240,108,174,0.06), transparent 60%);
+}
+
+a { color: var(--ink); text-decoration: none; transition: color .25s, opacity .25s; }
+a:hover { color: #fff; }
+::selection { background: rgba(167,108,240,.35); color: #fff; }
+
+/* --- shimmer text: oil-slick gradient clipped to glyphs, slowly drifting --- */
+.shimmer-text {
+  background: var(--shimmer);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: drift 14s ease-in-out infinite;
+}
+@keyframes drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* --- the membrane: a refracting hairline used as a divider/edge --- */
+.membrane {
+  height: 1px; border: 0; width: 100%;
+  background: var(--shimmer); background-size: 220% 100%;
+  opacity: .55; animation: drift 14s ease-in-out infinite;
+}
+
+/* ---- layout ---- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---- top bar ---- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px var(--gutter);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink-dim);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(6,8,12,.7), transparent);
+}
+.topbar .mark { color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.topbar .mark .orb {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--shimmer); background-size: 200% 100%;
+  animation: drift 8s ease-in-out infinite;
+  box-shadow: 0 0 14px rgba(167,108,240,.6);
+}
+.topbar nav { display: flex; gap: 26px; }
+.topbar nav a { color: var(--ink-dim); }
+.topbar nav a:hover { color: var(--ink); }
+@media (max-width: 680px) { .topbar nav { display: none; } }
+
+/* ---- hero ---- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; }
+.hero .wrap { width: 100%; }
+.hero .eyebrow {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .34em; text-transform: uppercase;
+  color: var(--ink-dim); margin-bottom: 30px;
+}
+.hero h1 {
+  font-family: var(--sans); font-weight: 200;
+  font-size: clamp(48px, 11vw, 132px); line-height: .94; letter-spacing: -.02em;
+  color: var(--ink);
+}
+.hero .tagline {
+  font-family: var(--sans); font-weight: 300;
+  font-size: clamp(22px, 4.4vw, 44px); margin-top: 22px; letter-spacing: -.01em;
+}
+.hero .epigraph {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(18px, 2.4vw, 23px); line-height: 1.5; color: var(--ink-dim);
+  max-width: 600px; margin-top: 40px;
+}
+.hero .epigraph .who {
+  display: block; margin-top: 10px; font-family: var(--mono); font-style: normal;
+  font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint);
+}
+.hero .scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ink-faint); display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero .scroll .line { width: 1px; height: 40px; background: linear-gradient(var(--ink-faint), transparent); }
+
+/* the loop, as a strand */
+.loop {
+  margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--ink-dim);
+}
+.loop b { color: var(--ink); font-weight: 400; }
+.loop .arr { color: var(--sh-violet); }
+.loop .ret { color: var(--sh-teal); }
+
+/* ---- section scaffolding ---- */
+section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
+.sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 48px; }
+.sec-head .idx { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--sh-violet); }
+.sec-head h2 {
+  font-family: var(--sans); font-weight: 200; font-size: clamp(28px, 5vw, 46px);
+  letter-spacing: -.01em; color: var(--ink);
+}
+.sec-head .meta { margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); }
+.lede { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 3vw, 28px); color: var(--ink-dim); max-width: 720px; line-height: 1.5; }
+
+/* ---- blog: section filter + cards ---- */
+.filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+.filter button {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-dim); background: transparent; cursor: pointer;
+  border: 1px solid var(--ink-faint); border-radius: 999px; padding: 9px 18px;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.filter button:hover { color: var(--ink); }
+.filter button[aria-pressed="true"] {
+  color: var(--void); border-color: transparent;
+  background: var(--shimmer); background-size: 200% 100%; animation: drift 10s ease-in-out infinite;
+}
+
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1px;
+  background: var(--ink-faint); border: 1px solid var(--ink-faint); border-radius: 14px; overflow: hidden; }
+.post {
+  background: var(--void-2); padding: 30px 28px 26px; position: relative;
+  display: flex; flex-direction: column; min-height: 230px;
+  transition: background .3s; overflow: hidden;
+}
+.post::before { /* shimmer wash on hover */
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(167,108,240,.12), transparent 60%);
+}
+.post:hover::before { opacity: 1; }
+.post:hover { background: var(--mist); }
+.post .kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; }
+.post .kicker.creative { color: var(--sh-rose); }
+.post .kicker.business { color: var(--sh-teal); }
+.post .kicker.science  { color: var(--sh-blue); }
+.post h3 { font-family: var(--sans); font-weight: 300; font-size: 22px; line-height: 1.25; margin: 14px 0 10px; color: var(--ink); }
+.post p { color: var(--ink-dim); font-size: 14px; line-height: 1.6; }
+.post .foot { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--ink-faint); text-transform: uppercase; }
+.post .foot .go { color: var(--ink-dim); }
+.post:hover .foot .go { color: var(--ink); }
+.post.hide { display: none; }
+
+/* ---- gallery preview strip ---- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.tile {
+  aspect-ratio: 4/5; border-radius: 12px; position: relative; overflow: hidden;
+  border: 1px solid var(--ink-faint); background: var(--void-2);
+  display: flex; align-items: flex-end; padding: 16px;
+}
+.tile .ph { position: absolute; inset: 0; opacity: .5;
+  background: var(--shimmer-soft); background-size: 300% 300%; filter: blur(28px) saturate(1.3);
+  animation: bloom 18s ease-in-out infinite; }
+.tile span { position: relative; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+@keyframes bloom { 0%,100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
+
+/* ---- footer ---- */
+footer { padding: 70px 0 80px; }
+footer .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+footer a { color: var(--ink-dim); }
+footer a:hover { color: var(--ink); }
+
+/* ---- reveal ---- */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .shimmer-text, .membrane, .topbar .mark .orb, .filter button[aria-pressed="true"], .tile .ph { animation: none; }
+}
