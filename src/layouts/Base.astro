@@ -1,16 +1,37 @@
 ---
 import ShimmerField from '../components/ShimmerField.astro';
 import Topography from '../components/Topography.astro';
+import { profile } from '../data/profile.js';
 import '../styles/global.css';
 
 const { title = 'Shady El Damaty', description = 'A mind modeling itself.' } = Astro.props;
 const nav = [
+  { href: '/feed', label: 'feed' },
   { href: '/#work', label: 'work' },
   { href: '/blog', label: 'writing' },
+  { href: '/media', label: 'media' },
   { href: '/#gallery', label: 'gallery' },
   { href: '/#about', label: 'about' },
   { href: '/#contact', label: 'contact' },
 ];
+
+// schema.org Person — the machine face, embedded for search engines + agents
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  givenName: 'Shady',
+  familyName: 'El Damaty',
+  honorificSuffix: profile.honorific,
+  description: profile.summary,
+  url: profile.url,
+  email: 'mailto:' + profile.email,
+  jobTitle: 'Co-founder & CEO',
+  worksFor: { '@type': 'Organization', name: 'human.tech (Holonym Foundation)', url: 'https://human.tech' },
+  alumniOf: profile.alumniOf.map((a) => ({ '@type': 'CollegeOrUniversity', name: a.name })),
+  knowsAbout: profile.knowsAbout,
+  sameAs: profile.sameAs,
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -24,6 +45,12 @@ const nav = [
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:creator" content="@hebbianloop" />
+  <meta name="author" content={profile.name} />
+  <!-- agent-queryable: feed discovery + machine index -->
+  <link rel="alternate" type="application/rss+xml" title="Shady El Damaty — feed" href="/rss.xml" />
+  <link rel="alternate" type="application/feed+json" title="Shady El Damaty — feed" href="/api/feed.json" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   <script is:inline>document.documentElement.className += ' js';</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

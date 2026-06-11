@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const media = (await getCollection('media')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+---
+<Base title="Talks & Media — Shady El Damaty" description="Invited talks, podcasts, press, and conference appearances.">
+  <section class="block" style="padding-top:clamp(120px,16vw,200px)">
+    <div class="wrap">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:24px">talks &amp; media</div>
+      <h2 style="font-family:var(--sans);font-weight:200;font-size:clamp(40px,8vw,84px);line-height:.96;letter-spacing:-.02em">
+        <span class="shimmer-text">On the</span> record.
+      </h2>
+      <p class="lede" style="margin-top:28px">
+        Invited talks, podcasts, press, and conference appearances — one place, machine-readable.
+      </p>
+      <p style="margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)">
+        also as <a href="/api/media.json" style="color:var(--ink)">JSON</a>
+      </p>
+
+      <div class="rows reveal" style="margin-top:54px">
+        {media.map((m) => (
+          <a class="rec glass" href={m.data.url || '#'}>
+            <div class="when">{fmt(m.data.date)}</div>
+            <div class="body">
+              <span class="tag">{m.data.kind}</span>
+              <h3>{m.data.title}</h3>
+              {m.data.venue && <div class="venue">{m.data.venue}{m.data.location ? ` · ${m.data.location}` : ''}</div>}
+              {m.data.summary && <p>{m.data.summary}</p>}
+            </div>
+            {m.data.url && <div class="go">{m.data.url.endsWith('.pdf') ? 'PDF →' : 'open →'}</div>}
+          </a>
+        ))}
+      </div>
+
+      <p style="margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)">
+        seeded from the KB — podcasts &amp; recent press to be added
+      </p>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <hr class="membrane" style="margin-bottom:40px" />
+    <div class="row"><span><a href="/">← home</a></span><span>on the record</span><span>© 2026</span></div>
+  </footer>
+
+  <style>
+    .rows { display: flex; flex-direction: column; gap: 16px; }
+    .rec { display: grid; grid-template-columns: 110px 1fr auto; gap: 22px; align-items: start; padding: 24px 28px; }
+    .rec .when { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--ink-dim); padding-top: 4px; white-space: nowrap; }
+    .rec .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: #8f7fb0; }
+    .rec h3 { font-family: var(--sans); font-weight: 400; font-size: 20px; color: var(--ink); margin: 8px 0 0; line-height: 1.3; }
+    .rec .venue { font-size: 13px; color: var(--ink-dim); margin-top: 6px; }
+    .rec p { color: var(--ink-dim); font-size: 13.5px; margin-top: 8px; line-height: 1.55; }
+    .rec .go { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); padding-top: 4px; white-space: nowrap; }
+    @media (max-width: 640px) { .rec { grid-template-columns: 1fr; gap: 6px; } .rec .go { display: none; } }
+  </style>
+</Base>
