@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getFeedItems } from '../../lib/feed.js';
+
+const items = await getFeedItems();
+const fmt = (iso) => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const kindLabel = { post: 'writing', ship: 'shipped', release: 'release', talk: 'talk', press: 'press', note: 'note' };
+---
+<Base title="Feed — Shady El Damaty" description="What Shady is up to, aggregated across sources.">
+  <section class="block" style="padding-top:clamp(120px,16vw,200px)">
+    <div class="wrap">
+      <div class="eyebrow" style="font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:24px">the feed</div>
+      <h2 style="font-family:var(--sans);font-weight:200;font-size:clamp(40px,8vw,84px);line-height:.96;letter-spacing:-.02em">
+        <span class="shimmer-text">What I'm</span> up to.
+      </h2>
+      <p class="lede" style="margin-top:28px">
+        A single stream — writing, shipping, talks, and what my agent surfaces — aggregated across sources.
+      </p>
+      <p style="margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)">
+        also as <a href="/rss.xml" style="color:var(--ink)">RSS</a> · <a href="/api/feed.json" style="color:var(--ink)">JSON&nbsp;Feed</a>
+      </p>
+
+      <div class="timeline reveal" style="margin-top:54px">
+        {items.map((it) => (
+          <a class="entry glass" href={it.url || '#'}>
+            <div class="when">{fmt(it.date)}</div>
+            <div class="body">
+              <span class={`tag ${it.kind}`}>{kindLabel[it.kind] || it.kind}</span>
+              <h3>{it.title}</h3>
+              {it.summary && <p>{it.summary}</p>}
+            </div>
+            <div class="src">{it.source}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <hr class="membrane" style="margin-bottom:40px" />
+    <div class="row"><span><a href="/">← home</a></span><span>aggregated, queryable</span><span>© 2026</span></div>
+  </footer>
+
+  <style>
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .entry { display: grid; grid-template-columns: 130px 1fr auto; gap: 22px; align-items: start; padding: 22px 26px; }
+    .entry .when { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--ink-dim); padding-top: 3px; white-space: nowrap; }
+    .entry .body h3 { font-family: var(--sans); font-weight: 400; font-size: 19px; color: var(--ink); margin: 8px 0 0; line-height: 1.3; }
+    .entry .body p { color: var(--ink-dim); font-size: 13.5px; margin-top: 6px; line-height: 1.55; }
+    .entry .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: #6c7caa; }
+    .entry .tag.post { color: #a87a98; } .entry .tag.ship { color: #5a8f88; } .entry .tag.release { color: #6c7caa; } .entry .tag.talk { color: #8f7fb0; }
+    .entry .src { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); padding-top: 3px; }
+    @media (max-width: 640px) { .entry { grid-template-columns: 1fr; gap: 6px; } .entry .src { display: none; } }
+  </style>
+</Base>
